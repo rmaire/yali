@@ -25,8 +25,6 @@ import ch.uprisesoft.yali.ast.node.word.Word;
 import ch.uprisesoft.yali.runtime.interpreter.Interpreter;
 import ch.uprisesoft.yali.runtime.procedures.ProcedureProvider;
 
-import java.math.BigDecimal;
-import java.math.MathContext;
 import java.util.Optional;
 
 /**
@@ -53,11 +51,11 @@ public class Arithmetic implements ProcedureProvider {
         if (left.type().equals(NodeType.INTEGER) && right.type().equals(NodeType.INTEGER)) {
             return Optional.of(new IntegerWord(left.getInteger() + right.getInteger()));
         } else if (left.type().equals(NodeType.INTEGER) && right.type().equals(NodeType.FLOAT)) {
-            return Optional.of(new FloatWord(BigDecimal.valueOf(left.getInteger()).add(right.getFloatDecimal())));
+            return Optional.of(new FloatWord(left.getInteger() + right.getFloat()));
         } else if (left.type().equals(NodeType.FLOAT) && right.type().equals(NodeType.INTEGER)) {
-            return Optional.of(new FloatWord(left.getFloatDecimal().add(BigDecimal.valueOf(right.getInteger()))));
+            return Optional.of(new FloatWord(left.getFloat() + right.getInteger()));
         } else if (left.type().equals(NodeType.FLOAT) && right.type().equals(NodeType.FLOAT)) {
-            return Optional.of(new FloatWord(left.getFloatDecimal().add(right.getFloatDecimal())));
+            return Optional.of(new FloatWord(left.getFloat() + right.getFloat()));
         }
 
         return Optional.of(Node.none());
@@ -77,11 +75,11 @@ public class Arithmetic implements ProcedureProvider {
         if (left.type().equals(NodeType.INTEGER) && right.type().equals(NodeType.INTEGER)) {
             return Optional.of(new IntegerWord(left.getInteger() - right.getInteger()));
         } else if (left.type().equals(NodeType.INTEGER) && right.type().equals(NodeType.FLOAT)) {
-            return Optional.of(new FloatWord(BigDecimal.valueOf(left.getInteger()).subtract(right.getFloatDecimal())));
+            return Optional.of(new FloatWord(left.getInteger() - right.getFloat()));
         } else if (left.type().equals(NodeType.FLOAT) && right.type().equals(NodeType.INTEGER)) {
-            return Optional.of(new FloatWord(left.getFloatDecimal().subtract(BigDecimal.valueOf(right.getInteger()))));
+            return Optional.of(new FloatWord(left.getFloat() - right.getInteger()));
         } else if (left.type().equals(NodeType.FLOAT) && right.type().equals(NodeType.FLOAT)) {
-            return Optional.of(new FloatWord(left.getFloatDecimal().subtract(right.getFloatDecimal())));
+            return Optional.of(new FloatWord(left.getFloat() - right.getFloat()));
         }
         return Optional.of(Node.none());
     }
@@ -100,11 +98,11 @@ public class Arithmetic implements ProcedureProvider {
         if (left.type().equals(NodeType.INTEGER) && right.type().equals(NodeType.INTEGER)) {
             return Optional.of(new IntegerWord(left.getInteger() * right.getInteger()));
         } else if (left.type().equals(NodeType.INTEGER) && right.type().equals(NodeType.FLOAT)) {
-            return Optional.of(new FloatWord(BigDecimal.valueOf(left.getInteger()).multiply(right.getFloatDecimal())));
+            return Optional.of(new FloatWord(left.getInteger() * right.getFloat()));
         } else if (left.type().equals(NodeType.FLOAT) && right.type().equals(NodeType.INTEGER)) {
-            return Optional.of(new FloatWord(left.getFloatDecimal().multiply(BigDecimal.valueOf(right.getInteger()))));
+            return Optional.of(new FloatWord(left.getFloat() * right.getInteger()));
         } else if (left.type().equals(NodeType.FLOAT) && right.type().equals(NodeType.FLOAT)) {
-            return Optional.of(new FloatWord(left.getFloatDecimal().multiply(right.getFloatDecimal())));
+            return Optional.of(new FloatWord(left.getFloat() * right.getFloat()));
         }
         return Optional.of(Node.none());
     }
@@ -123,11 +121,11 @@ public class Arithmetic implements ProcedureProvider {
         if (left.type().equals(NodeType.INTEGER) && right.type().equals(NodeType.INTEGER)) {
             return Optional.of(new IntegerWord(left.getInteger() / right.getInteger()));
         } else if (left.type().equals(NodeType.INTEGER) && right.type().equals(NodeType.FLOAT)) {
-            return Optional.of(new FloatWord(BigDecimal.valueOf(left.getInteger()).divide(right.getFloatDecimal(), MathContext.DECIMAL128)));
+            return Optional.of(new FloatWord(left.getInteger() / right.getFloat()));
         } else if (left.type().equals(NodeType.FLOAT) && right.type().equals(NodeType.INTEGER)) {
-            return Optional.of(new FloatWord(left.getFloatDecimal().divide(BigDecimal.valueOf(right.getInteger()), MathContext.DECIMAL128)));
+            return Optional.of(new FloatWord(left.getFloat() / right.getInteger()));
         } else if (left.type().equals(NodeType.FLOAT) && right.type().equals(NodeType.FLOAT)) {
-            return Optional.of(new FloatWord(left.getFloatDecimal().divide(right.getFloatDecimal(), MathContext.DECIMAL128)));
+            return Optional.of(new FloatWord(left.getFloat() / right.getFloat()));
         }
         return Optional.of(Node.none());
     }
@@ -153,7 +151,7 @@ public class Arithmetic implements ProcedureProvider {
             case INTEGER:
                 return Optional.of(arg);
             case FLOAT:
-                return Optional.of(Node.integer(arg.toFloatWord().getFloatDecimal().intValue()));
+                return Optional.of(Node.integer(arg.toFloatWord().getFloat().intValue()));
             default:
                 throw new NodeTypeException(arg, arg.type(), NodeType.FLOAT, NodeType.INTEGER);
         }
@@ -167,7 +165,7 @@ public class Arithmetic implements ProcedureProvider {
             case INTEGER:
                 return Optional.of(arg);
             case FLOAT:
-                return Optional.of(Node.integer((int) Math.round(arg.toFloatWord().getFloatDecimal().doubleValue())));
+                return Optional.of(Node.integer((int) Math.round(arg.toFloatWord().getFloat())));
             default:
                 throw new NodeTypeException(arg, arg.type(), NodeType.FLOAT, NodeType.INTEGER);
         }

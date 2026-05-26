@@ -17,11 +17,10 @@ package ch.uprisesoft.yali.ast.node.word;
 
 import ch.uprisesoft.yali.ast.node.Node;
 import ch.uprisesoft.yali.ast.node.NodeType;
-import java.math.BigDecimal;
 
 public abstract class Word extends Node {
 
-    protected BigDecimal floatWord;
+    protected Double floatWord;
     protected Integer integerWord;
     protected String stringWord;
     protected String symbolWord;
@@ -50,7 +49,7 @@ public abstract class Word extends Node {
         return booleanWord;
     }
 
-    public BigDecimal getFloatDecimal() {
+    public Double getFloat() {
         return floatWord;
     }
 
@@ -107,15 +106,15 @@ public abstract class Word extends Node {
         }
         
         if (this.type.equals(NodeType.FLOAT) && other.type.equals(NodeType.FLOAT)) {
-            return this.floatWord.compareTo(other.floatWord) == 0;
+            return this.floatWord.equals(other.floatWord);
         }
         
         if (this.type.equals(NodeType.FLOAT) && other.type.equals(NodeType.INTEGER)) {
-            return this.floatWord.compareTo(BigDecimal.valueOf(other.integerWord.longValue())) == 0;
+            return this.floatWord.equals(Double.valueOf(other.integerWord));
         }
 
         if (this.type.equals(NodeType.INTEGER) && other.type.equals(NodeType.FLOAT)) {
-            return BigDecimal.valueOf(this.integerWord.longValue()).compareTo(other.floatWord) == 0;
+            return Double.valueOf(this.integerWord).equals(other.floatWord);
         }
         
         if (this.type.equals(NodeType.SYMBOL) && other.type.equals(NodeType.QUOTE)) {

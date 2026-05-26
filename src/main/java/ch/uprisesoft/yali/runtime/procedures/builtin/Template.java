@@ -190,6 +190,7 @@ public class Template implements ProcedureProvider {
                 findIsList = false;
                 findValues.clear();
                 findTemplate = Node.none();
+                System.out.println("Found value: " + potentialFindResult);
                 return Optional.of(potentialFindResult);
             }
             findValues.remove(0);

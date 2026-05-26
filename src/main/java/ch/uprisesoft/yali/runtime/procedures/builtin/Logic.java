@@ -24,7 +24,6 @@ import ch.uprisesoft.yali.exception.NodeTypeException;
 import ch.uprisesoft.yali.runtime.interpreter.Interpreter;
 import ch.uprisesoft.yali.runtime.procedures.ProcedureProvider;
 
-import java.math.BigDecimal;
 import java.util.Optional;
 
 /**
@@ -40,11 +39,11 @@ public class Logic implements ProcedureProvider {
         if (left.type().equals(NodeType.INTEGER) && right.type().equals(NodeType.INTEGER)) {
             return Optional.of(Word.bool(left.getInteger().equals(right.getInteger())));
         } else if (left.type().equals(NodeType.FLOAT) && right.type().equals(NodeType.FLOAT)) {
-            return Optional.of(Word.bool(left.getFloatDecimal().compareTo(right.getFloatDecimal()) == 0));
+            return Optional.of(Word.bool(left.getFloat().equals(right.getFloat())));
         } else if (left.type().equals(NodeType.INTEGER) && right.type().equals(NodeType.FLOAT)) {
-            return Optional.of(Word.bool(BigDecimal.valueOf(left.getInteger().longValue()).compareTo(right.getFloatDecimal()) == 0));
+            return Optional.of(Word.bool(Double.valueOf(left.getInteger().toString()).equals(right.getFloat())));
         } else if (left.type().equals(NodeType.FLOAT) && right.type().equals(NodeType.INTEGER)) {
-            return Optional.of(Word.bool(left.getFloatDecimal().compareTo(BigDecimal.valueOf(right.getInteger().longValue())) == 0));
+            return Optional.of(Word.bool(left.getFloat().equals(Double.valueOf(right.getInteger().toString()))));
         } else if (left.type().equals(NodeType.QUOTE) && right.type().equals(NodeType.QUOTE)) {
             return Optional.of(Word.bool(left.getQuote().equals(right.getQuote())));
         } else if (left.type().equals(NodeType.SYMBOL) && right.type().equals(NodeType.SYMBOL)) {
@@ -82,11 +81,11 @@ public class Logic implements ProcedureProvider {
         if (left.type().equals(NodeType.INTEGER) && right.type().equals(NodeType.INTEGER)) {
             result = Word.bool(left.getInteger() > right.getInteger());
         } else if (left.type().equals(NodeType.FLOAT) && right.type().equals(NodeType.FLOAT)) {
-            result = Word.bool(left.getFloatDecimal().compareTo(right.getFloatDecimal()) > 0);
+            result = Word.bool(left.getFloat() > right.getFloat());
         } else if (left.type().equals(NodeType.INTEGER) && right.type().equals(NodeType.FLOAT)) {
-            result = Word.bool(BigDecimal.valueOf(left.getInteger().longValue()).compareTo(right.getFloatDecimal()) > 0);
+            result = Word.bool(left.getInteger() > right.getFloat());
         } else if (left.type().equals(NodeType.FLOAT) && right.type().equals(NodeType.INTEGER)) {
-            result = Word.bool(left.getFloatDecimal().compareTo(BigDecimal.valueOf(right.getInteger().longValue())) > 0);
+            result = Word.bool(left.getFloat() > right.getInteger());
         }
 
         return Optional.of(result);
@@ -101,11 +100,11 @@ public class Logic implements ProcedureProvider {
         if (left.type().equals(NodeType.INTEGER) && right.type().equals(NodeType.INTEGER)) {
             result = Word.bool(left.getInteger() < right.getInteger());
         } else if (left.type().equals(NodeType.FLOAT) && right.type().equals(NodeType.FLOAT)) {
-            result = Word.bool(left.getFloatDecimal().compareTo(right.getFloatDecimal()) < 0);
+            result = Word.bool(left.getFloat() < right.getFloat());
         } else if (left.type().equals(NodeType.INTEGER) && right.type().equals(NodeType.FLOAT)) {
-            result = Word.bool(BigDecimal.valueOf(left.getInteger().longValue()).compareTo(right.getFloatDecimal()) < 0);
+            result = Word.bool(left.getInteger() < right.getFloat());
         } else if (left.type().equals(NodeType.FLOAT) && right.type().equals(NodeType.INTEGER)) {
-            result = Word.bool(left.getFloatDecimal().compareTo(BigDecimal.valueOf(right.getInteger().longValue())) < 0);
+            result = Word.bool(left.getFloat() < right.getInteger());
         }
 
         return Optional.of(result);
@@ -118,11 +117,11 @@ public class Logic implements ProcedureProvider {
         if (left.type().equals(NodeType.INTEGER) && right.type().equals(NodeType.INTEGER)) {
             return Optional.of(Word.bool(left.getInteger() >= right.getInteger()));
         } else if (left.type().equals(NodeType.FLOAT) && right.type().equals(NodeType.FLOAT)) {
-            return Optional.of(Word.bool(left.getFloatDecimal().compareTo(right.getFloatDecimal()) >= 0));
+            return Optional.of(Word.bool(left.getFloat() >= right.getFloat()));
         } else if (left.type().equals(NodeType.INTEGER) && right.type().equals(NodeType.FLOAT)) {
-            return Optional.of(Word.bool(BigDecimal.valueOf(left.getInteger().longValue()).compareTo(right.getFloatDecimal()) >= 0));
+            return Optional.of(Word.bool(left.getInteger() >= right.getFloat()));
         } else if (left.type().equals(NodeType.FLOAT) && right.type().equals(NodeType.INTEGER)) {
-            return Optional.of(Word.bool(left.getFloatDecimal().compareTo(BigDecimal.valueOf(right.getInteger().longValue())) >= 0));
+            return Optional.of(Word.bool(left.getFloat() >= right.getInteger()));
         }
 
         return Optional.of(Word.bool(Boolean.FALSE));
@@ -135,11 +134,11 @@ public class Logic implements ProcedureProvider {
         if (left.type().equals(NodeType.INTEGER) && right.type().equals(NodeType.INTEGER)) {
             return Optional.of(Word.bool(left.getInteger() <= right.getInteger()));
         } else if (left.type().equals(NodeType.FLOAT) && right.type().equals(NodeType.FLOAT)) {
-            return Optional.of(Word.bool(left.getFloatDecimal().compareTo(right.getFloatDecimal()) <= 0));
+            return Optional.of(Word.bool(left.getFloat() <= right.getFloat()));
         } else if (left.type().equals(NodeType.INTEGER) && right.type().equals(NodeType.FLOAT)) {
-            return Optional.of(Word.bool(BigDecimal.valueOf(left.getInteger().longValue()).compareTo(right.getFloatDecimal()) <= 0));
+            return Optional.of(Word.bool(left.getInteger() <= right.getFloat()));
         } else if (left.type().equals(NodeType.FLOAT) && right.type().equals(NodeType.INTEGER)) {
-            return Optional.of(Word.bool(left.getFloatDecimal().compareTo(BigDecimal.valueOf(right.getInteger().longValue())) <= 0));
+            return Optional.of(Word.bool(left.getFloat() <= right.getInteger()));
         }
 
         return Optional.of(Word.bool(Boolean.FALSE));
