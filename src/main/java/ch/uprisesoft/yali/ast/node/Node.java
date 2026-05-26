@@ -24,6 +24,7 @@ import ch.uprisesoft.yali.ast.node.word.NoWord;
 import ch.uprisesoft.yali.ast.node.word.QuotedWord;
 import ch.uprisesoft.yali.ast.node.word.SymbolWord;
 import ch.uprisesoft.yali.lexer.Token;
+import java.math.BigDecimal;
 import java.util.ArrayList;
 
 public abstract class Node {
@@ -167,6 +168,10 @@ public abstract class Node {
     }
 
     public static FloatWord flt(Double f) {
+        return new FloatWord(f);
+    }
+
+    public static FloatWord flt(BigDecimal f) {
         return new FloatWord(f);
     }
 

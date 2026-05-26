@@ -27,6 +27,7 @@ import ch.uprisesoft.yali.ast.node.word.IntegerWord;
 import ch.uprisesoft.yali.exception.TokenTypeException;
 import ch.uprisesoft.yali.lexer.Lexer;
 import ch.uprisesoft.yali.runtime.interpreter.Interpreter;
+import java.math.BigDecimal;
 import java.util.ArrayList;
 
 public class Parser {
@@ -314,7 +315,7 @@ public class Parser {
             Token token = previous();
 
             if (token.getLexeme().contains(".")) {
-                node = new FloatWord(Double.parseDouble(token.getLexeme()));
+                node = new FloatWord(new BigDecimal(token.getLexeme()));
             } else {
                 node = new IntegerWord(Integer.parseInt(token.getLexeme()));
             }

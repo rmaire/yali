@@ -23,6 +23,7 @@ import ch.uprisesoft.yali.lexer.Lexer;
 import ch.uprisesoft.yali.runtime.interpreter.UnthreadedInterpreter;
 import ch.uprisesoft.yali.runtime.io.InputGenerator;
 import ch.uprisesoft.yali.runtime.io.OutputObserver;
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import org.junit.jupiter.api.Test;
 import static org.hamcrest.CoreMatchers.*;
@@ -99,14 +100,14 @@ public class ParserTest {
         Node result = parse("1.2");
 
         assertThat(result.getChildren().get(0).type(), is(NodeType.FLOAT));
-        assertThat(result.getChildren().get(0).toFloatWord().getFloat(), is(1.2));
+        assertThat(result.getChildren().get(0).toFloatWord().getFloatDecimal(), is(new BigDecimal("1.2")));
     }
 
     @Test
     public void testNegativeFloat() {
         Node result = parse("-1.2");
         assertThat(result.getChildren().get(0).type(), is(NodeType.FLOAT));
-        assertThat(result.getChildren().get(0).toFloatWord().getFloat(), is(-1.2));
+        assertThat(result.getChildren().get(0).toFloatWord().getFloatDecimal(), is(new BigDecimal("-1.2")));
     }
 
     @Test
@@ -227,7 +228,7 @@ public class ParserTest {
         assertThat(result.getChildren().get(0).toProcedureCall().getChildren().get(0).type(), is(NodeType.INTEGER));
         assertThat(result.getChildren().get(0).toProcedureCall().getChildren().get(0).toIntegerWord().getInteger(), is(5));
         assertThat(result.getChildren().get(0).toProcedureCall().getChildren().get(1).type(), is(NodeType.FLOAT));
-        assertThat(result.getChildren().get(0).toProcedureCall().getChildren().get(1).toFloatWord().getFloat(), is(7.0));
+        assertThat(result.getChildren().get(0).toProcedureCall().getChildren().get(1).toFloatWord().getFloatDecimal(), is(new BigDecimal("7.0")));
     }
     
         @Test
@@ -237,7 +238,7 @@ public class ParserTest {
         assertThat(result.getChildren().get(0).type(), is(NodeType.PROCCALL));
         assertThat(result.getChildren().get(0).toProcedureCall().getName(), is("equal?"));
         assertThat(result.getChildren().get(0).toProcedureCall().getChildren().get(0).type(), is(NodeType.FLOAT));
-        assertThat(result.getChildren().get(0).toProcedureCall().getChildren().get(0).toFloatWord().getFloat(), is(5.0));
+        assertThat(result.getChildren().get(0).toProcedureCall().getChildren().get(0).toFloatWord().getFloatDecimal(), is(new BigDecimal("5.0")));
         assertThat(result.getChildren().get(0).toProcedureCall().getChildren().get(1).type(), is(NodeType.INTEGER));
         assertThat(result.getChildren().get(0).toProcedureCall().getChildren().get(1).toIntegerWord().getInteger(), is(7));
     }

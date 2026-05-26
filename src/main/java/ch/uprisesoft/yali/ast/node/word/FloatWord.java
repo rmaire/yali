@@ -16,6 +16,7 @@
 package ch.uprisesoft.yali.ast.node.word;
 
 import ch.uprisesoft.yali.ast.node.NodeType;
+import java.math.BigDecimal;
 
 /**
  *
@@ -24,9 +25,13 @@ import ch.uprisesoft.yali.ast.node.NodeType;
 public class FloatWord extends Word {
 
     public FloatWord(Double floatVal) {
+        this(BigDecimal.valueOf(floatVal));
+    }
+
+    public FloatWord(BigDecimal floatVal) {
         super(NodeType.FLOAT);
         this.floatWord = floatVal;
-        this.stringWord = floatVal.toString();
+        this.stringWord = floatVal.toPlainString();
         this.integerWord = floatVal.intValue();
     }
 

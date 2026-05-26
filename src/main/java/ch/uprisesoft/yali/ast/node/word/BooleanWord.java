@@ -16,6 +16,7 @@
 package ch.uprisesoft.yali.ast.node.word;
 
 import ch.uprisesoft.yali.ast.node.NodeType;
+import java.math.BigDecimal;
 
 
 public class BooleanWord extends Word {
@@ -25,10 +26,10 @@ public class BooleanWord extends Word {
         this.booleanWord = bool;
         this.stringWord = bool.toString();
         if (bool) {
-            this.floatWord = 0d;
+            this.floatWord = BigDecimal.ZERO;
             this.integerWord = 0;
         } else {
-            this.floatWord = -1d;
+            this.floatWord = BigDecimal.valueOf(-1L);
             this.integerWord = -1;
         }
 
