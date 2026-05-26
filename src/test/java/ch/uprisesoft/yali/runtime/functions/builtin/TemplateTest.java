@@ -130,7 +130,6 @@ public class TemplateTest {
     }
     
     @Test
-    @Disabled
     public void testFind() {
         Node result = it.run(it.read("find [equal? ? 2] [1 2 3 4]"));
 
@@ -138,7 +137,6 @@ public class TemplateTest {
     }
     
     @Test
-    @Disabled
     public void testFindWord() {
         Node result = it.run(it.read("find [equal? ? \"b] \"abcd"));
 
