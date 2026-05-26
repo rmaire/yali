@@ -13,7 +13,8 @@ mvn -Pgithub deploy
 or install locally
 
 ```
-mvn install:install-file -Dfile="target/yali-0.0.10.jar" -DgroupId="ch.uprisesoft" -DartifactId=yali -Dversion="0.0.10" -Dpackaging=jar
+mvn clean package
+mvn install:install-file -Dfile=target/yali-0.0.10.jar -DgroupId=ch.uprisesoft -DartifactId=yali -Dversion=0.0.10 -Dpackaging=jar
 ```
 
 # Embedding
