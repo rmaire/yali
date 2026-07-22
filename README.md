@@ -1,6 +1,6 @@
 # Yali
 
-Yali (Yet another Logo implementation) is a programming language aiming at learning and exploring. It's primary goals are:
+Yali (Yet another Logo implementation) is a programming language aiming at learning and exploring.
 
 # Building
 
