@@ -13,7 +13,7 @@ mvn -Pgithub deploy
 or install locally
 
 ```
-mvn install:install-file -Dfile="target/yali-0.0.9.jar" -DgroupId="ch.uprisesoft" -DartifactId=yali -Dversion="0.0.9" -Dpackaging=jar
+mvn install:install-file -Dfile="target/yali-0.0.11.jar" -DgroupId="ch.uprisesoft" -DartifactId=yali -Dversion="0.0.11" -Dpackaging=jar
 ```
 
 # Embedding
@@ -26,7 +26,7 @@ Add to pom.xml:
     <dependency>
         <groupId>ch.uprisesoft</groupId>
         <artifactId>yali</artifactId>
-        <version>0.0.9</version>
+        <version>0.0.11</version>
     </dependency> 
 </dependencies>
 ```
@@ -37,7 +37,7 @@ Add to build.gradle:
 
 ```
 dependencies {
-    compile "ch.uprisesoft:yali:0.0.9"
+    compile "ch.uprisesoft:yali:0.0.11"
 }
 
 repositories {

@@ -176,4 +176,13 @@ public class InterpreterForkTest {
         assertThat(outputs.get(0), is("World!\n"));
         assertThat(outputs.get(1), is("Hello\n"));
     }
+
+    @Test
+    public void testCloneStillSharesExistingState() {
+        it.run(it.read("make \"shared_name \"Ada"));
+
+        Node res = fork.run(fork.read("print :shared_name"));
+
+        assertThat(res.toString(), is("[Ada]"));
+    }
 }

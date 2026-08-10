@@ -21,7 +21,6 @@ import ch.uprisesoft.yali.runtime.procedures.builtin.MockTurtleManager;
 import ch.uprisesoft.yali.runtime.interpreter.UnthreadedInterpreter;
 import ch.uprisesoft.yali.runtime.io.InputGenerator;
 import ch.uprisesoft.yali.runtime.io.OutputObserver;
-import ch.uprisesoft.yali.scope.Scope;
 
 /**
  *
@@ -73,10 +72,6 @@ public class ObjectMother {
 	}
 
 	public UnthreadedInterpreter fork(UnthreadedInterpreter original, OutputObserver oo ,InputGenerator ig) {
-		UnthreadedInterpreter fork = new UnthreadedInterpreter();
-
-		fork.env().first(original.env().first());
-
-		return fork;
+		return (UnthreadedInterpreter) original.cloneInterpreter();
 	}
 }

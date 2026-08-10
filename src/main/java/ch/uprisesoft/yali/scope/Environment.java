@@ -41,6 +41,7 @@ public class Environment {
     private List<Tracer> tracers = new ArrayList<>();
 
     private List<Scope> scopes = new ArrayList<>();
+    private int defaultScopeIndex = 0;
 
     public void addTracer(Tracer tracer) {
         tracers.add(tracer);
@@ -67,6 +68,14 @@ public class Environment {
         scopes.set(0, first);
     }
 
+    public Environment cloneWithPrivateScope(Scope privateScope) {
+        Environment cloned = new Environment();
+        cloned.scopes.addAll(scopes);
+        cloned.scopes.add(privateScope);
+        cloned.defaultScopeIndex = cloned.scopes.size() - 1;
+        return cloned;
+    }
+
 
     /**
      * Variables
@@ -82,7 +91,7 @@ public class Environment {
             }
         }
 
-        scopes.get(0).make(name.toLowerCase(), value);
+        scopes.get(defaultScopeIndex).make(name.toLowerCase(), value);
     }
 
     public void local(String name) {

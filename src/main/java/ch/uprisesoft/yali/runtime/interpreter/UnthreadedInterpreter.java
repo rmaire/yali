@@ -26,6 +26,7 @@ import ch.uprisesoft.yali.runtime.procedures.builtin.Control;
 import ch.uprisesoft.yali.runtime.procedures.builtin.Data;
 import ch.uprisesoft.yali.runtime.procedures.builtin.IO;
 import ch.uprisesoft.yali.runtime.procedures.builtin.Logic;
+import ch.uprisesoft.yali.runtime.procedures.builtin.Objects;
 import ch.uprisesoft.yali.runtime.procedures.builtin.Template;
 import ch.uprisesoft.yali.scope.Environment;
 import ch.uprisesoft.yali.scope.Scope;
@@ -33,6 +34,7 @@ import ch.uprisesoft.yali.scope.Scope;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 /**
  *
@@ -42,7 +44,7 @@ public class UnthreadedInterpreter implements Interpreter {
 
 	private final List<Tracer> tracers = new ArrayList<>();
 
-	private final Environment env = new Environment();
+	private final Environment env;
 	private boolean paused = false;
 
 	private final java.util.Stack<Call> stack = new java.util.Stack<>();
@@ -51,7 +53,14 @@ public class UnthreadedInterpreter implements Interpreter {
 	private Node lastResult;
 
 	public UnthreadedInterpreter() {
-		env.push(new Scope("global"));
+		this(new Environment());
+	}
+
+	private UnthreadedInterpreter(Environment env) {
+		this.env = env;
+		if (env.size() == 0) {
+			env.push(new Scope("global"));
+		}
 	}
 
 	@Override
@@ -421,6 +430,9 @@ public class UnthreadedInterpreter implements Interpreter {
 		Data data = new Data();
 		data.registerProcedures(this);
 
+		Objects objects = new Objects();
+		objects.registerProcedures(this);
+
 		return this;
 	}
 
@@ -452,5 +464,15 @@ public class UnthreadedInterpreter implements Interpreter {
 	 */
 	@Override
 	public void inform(String output) {
+	}
+
+	@Override
+	public Interpreter cloneInterpreter() {
+		Environment clonedEnv = env.cloneWithPrivateScope(new Scope("object-" + UUID.randomUUID().toString().replace("-", "")));
+		UnthreadedInterpreter cloned = new UnthreadedInterpreter(clonedEnv);
+		for (Tracer tracer : tracers) {
+			cloned.addTracer(tracer);
+		}
+		return cloned;
 	}
 }

@@ -141,4 +141,9 @@ public class ThreadedInterpreter implements Interpreter {
     public boolean finished() {
         return interpreter.finished() && !interpreterRunner.isAlive();
     }
+
+    @Override
+    public Interpreter cloneInterpreter() {
+        return new ThreadedInterpreter(interpreter.cloneInterpreter());
+    }
 }

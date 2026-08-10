@@ -150,5 +150,7 @@ public interface Interpreter extends OutputObserver {
     Node lastResult();
 
     boolean finished();
+
+    Interpreter cloneInterpreter();
     
 }
