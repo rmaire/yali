@@ -66,7 +66,7 @@ public class Call extends Node implements Iterator<Node> {
     }
 
     public boolean hasMoreCalls() {
-        return callPos <= definition.getChildren().size() - 1;
+        return callPos < definition.getChildren().size();
     }
 
     public Call nextCall() {
