@@ -48,6 +48,7 @@ public class Template implements ProcedureProvider {
         }
 
         if (!mapRunning) {
+            mapResults.clear();
             if (args.get(0).type().equals(NodeType.LIST)) {
                 mapTemplate = args.get(0).toList();
             } else {
@@ -55,9 +56,10 @@ public class Template implements ProcedureProvider {
             }
 
             if (args.get(1).type().equals(NodeType.LIST)) {
-                mapValues = args.get(1).toList().getChildren();
+                mapValues = new ArrayList<>(args.get(1).toList().getChildren());
                 mapIsList = true;
             } else if (args.get(1).type().equals(NodeType.QUOTE)) {
+                mapValues = new ArrayList<>();
                 String valueChars = args.get(1).toQuotedWord().getQuote();
                 for (int i = 0; i < valueChars.length(); i++) {
                     mapValues.add(Node.symbol(String.valueOf(valueChars.charAt(i))));
@@ -122,6 +124,7 @@ public class Template implements ProcedureProvider {
         }
 
         if (!filterRunning) {
+            filterResults.clear();
             if (args.get(0).type().equals(NodeType.LIST)) {
                 filterTemplate = args.get(0).toList();
             } else {
@@ -129,9 +132,10 @@ public class Template implements ProcedureProvider {
             }
 
             if (args.get(1).type().equals(NodeType.LIST)) {
-                filterValues = args.get(1).toList().getChildren();
+                filterValues = new ArrayList<>(args.get(1).toList().getChildren());
                 filterIsList = true;
             } else if (args.get(1).type().equals(NodeType.QUOTE)) {
+                filterValues = new ArrayList<>();
                 String valueChars = args.get(1).toQuotedWord().getQuote();
                 for (int i = 0; i < valueChars.length(); i++) {
                     filterValues.add(Node.symbol(String.valueOf(valueChars.charAt(i))));
@@ -202,6 +206,8 @@ public class Template implements ProcedureProvider {
         }
 
         if (!findRunning) {
+            findValues = new ArrayList<>();
+            potentialFindResult = Node.nil();
             if (args.get(0).type().equals(NodeType.LIST)) {
                 findTemplate = args.get(0).toList();
             } else {
@@ -209,7 +215,7 @@ public class Template implements ProcedureProvider {
             }
 
             if (args.get(1).type().equals(NodeType.LIST)) {
-                findValues = args.get(1).toList().getChildren();
+                findValues = new ArrayList<>(args.get(1).toList().getChildren());
                 findIsList = true;
             } else if (args.get(1).type().equals(NodeType.QUOTE)) {
                 String valueChars = args.get(1).toQuotedWord().getQuote();
