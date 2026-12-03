@@ -3,6 +3,7 @@ package ch.uprisesoft.yali.parser.handler;
 import ch.uprisesoft.yali.ast.node.List;
 import ch.uprisesoft.yali.ast.node.Node;
 import ch.uprisesoft.yali.ast.node.word.SymbolWord;
+import ch.uprisesoft.yali.exception.TokenTypeException;
 import ch.uprisesoft.yali.lexer.TokenType;
 import ch.uprisesoft.yali.parser.Context;
 import ch.uprisesoft.yali.runtime.interpreter.Interpreter;
@@ -30,6 +31,10 @@ public class ListHandler extends ParserHandler {
                 list.token(context.peek());
                 context.advance();
             }
+        }
+
+        if (context.isAtEnd()) {
+            throw new TokenTypeException(TokenType.RIGHT_BRACKET, TokenType.EOF);
         }
 
         int end = context.peek().getAbsolute() + 1;

@@ -4,6 +4,7 @@ import ch.uprisesoft.yali.ast.node.Call;
 import ch.uprisesoft.yali.ast.node.Node;
 import ch.uprisesoft.yali.lexer.TokenType;
 import ch.uprisesoft.yali.parser.Context;
+import ch.uprisesoft.yali.exception.TokenTypeException;
 import ch.uprisesoft.yali.runtime.interpreter.Interpreter;
 
 public class TermHandler extends ParserHandler {
@@ -15,6 +16,9 @@ public class TermHandler extends ParserHandler {
         while (context.match(TokenType.PLUS, TokenType.MINUS)) {
             TokenType operator = context.previous().type();
             Node left = node;
+            if (context.isAtEnd()) {
+                throw new TokenTypeException(TokenType.NUMBER, TokenType.EOF);
+            }
             Node right = pass(context, interpreter);
 
             if (operator.equals(TokenType.PLUS)) {

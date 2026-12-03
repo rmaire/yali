@@ -2,6 +2,7 @@ package ch.uprisesoft.yali.parser.handler;
 
 import ch.uprisesoft.yali.ast.node.Call;
 import ch.uprisesoft.yali.ast.node.Node;
+import ch.uprisesoft.yali.exception.TokenTypeException;
 import ch.uprisesoft.yali.lexer.TokenType;
 import ch.uprisesoft.yali.parser.ParserChain;
 import ch.uprisesoft.yali.parser.Context;
@@ -26,6 +27,9 @@ public class FunctionCallHandler extends ParserHandler {
         ParserChain chain = new ParserChain(interpreter);
         if (context.inParens()) {
             while (!context.check(TokenType.RIGHT_PAREN)) {
+                if (context.isAtEnd()) {
+                    throw new TokenTypeException(TokenType.RIGHT_PAREN, TokenType.EOF);
+                }
                 call.addChild(chain.parse(context));
             }
         } else {

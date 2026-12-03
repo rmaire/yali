@@ -1,4 +1,4 @@
-/* 
+/*
  * Copyright 2020 Uprise Software.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -22,9 +22,12 @@ import ch.uprisesoft.yali.helper.ObjectMother;
 import ch.uprisesoft.yali.runtime.interpreter.UnthreadedInterpreter;
 import ch.uprisesoft.yali.runtime.io.InputGenerator;
 import ch.uprisesoft.yali.runtime.io.OutputObserver;
+
 import java.util.ArrayList;
+
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.MatcherAssert.assertThat;
+
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.BeforeEach;
 
@@ -139,6 +142,7 @@ public class ScopingTest {
         assertThat(outputs.get(0), is("10\n"));
         assertThat(outputs.get(1), is("20\n"));
     }
+
     @Test
     public void testLocalAndMakeInProcedureWithoutOverride() {
 
@@ -152,11 +156,7 @@ public class ScopingTest {
         sb.append("makeinproc").append("\n");
         sb.append("print :testvar").append("\n");
 
-        try {
-            Node res = it.run(it.read(sb.toString()));
-        } catch (NodeTypeException nte) {
-//            System.out.println(nte.getNode().token().toString());
-        }
+        Node res = it.run(it.read(sb.toString()));
 
         assertThat(it.env().thingable("testvar"), is(true));
         assertThat(it.env().thing("testvar").type(), is(NodeType.INTEGER));
