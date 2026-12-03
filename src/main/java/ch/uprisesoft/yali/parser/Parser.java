@@ -27,42 +27,28 @@ import ch.uprisesoft.yali.ast.node.word.IntegerWord;
 import ch.uprisesoft.yali.exception.TokenTypeException;
 import ch.uprisesoft.yali.lexer.Lexer;
 import ch.uprisesoft.yali.runtime.interpreter.Interpreter;
-import java.util.ArrayList;
 
 public class Parser {
 
 
-    private java.util.List<Token> tokens = new ArrayList<>();
-    private final Interpreter it;
-    private String source;
-
-    private Integer current = 0;
-    private boolean inParens = false;
+    private final ParserContext context;
 
     public Parser(Interpreter functions) {
-        this.it = functions;
+        this.context = new ParserContext(functions);
     }
 
     public Interpreter getFunctions() {
-        return it;
+        return context.interpreter();
     }
     
     public Node read(String source) {
-        this.source = source;
-        this.tokens = new Lexer().scan(source);
+        context.source(source);
+        context.tokens(new Lexer().scan(source));
 
         return read();
     }
     
     public Node read(ch.uprisesoft.yali.ast.node.List list) {
-        tokens.clear();
-        
-/*        StringBuilder newSource = new StringBuilder();
-        
-        for (Token t: list.token().subList(1, list.token().size()-1)) {
-            newSource.append(t.getLexeme()).append(" ");
-        }*/
-
         String source = list.source().substring(1, list.source().length()-1);
 
         return read(source);
@@ -96,11 +82,11 @@ public class Parser {
                 advance();
 
                 fun.setPosInSource(defStartToken.getLine(), defStartToken.getPos());
-                it.env().define(fun);
+                context.interpreter().env().define(fun);
             }
             advance();
         }
-        current = 0;
+        context.current(0);
     }
 
     private void parseFunctionAliases() {
@@ -110,13 +96,13 @@ public class Parser {
                 String original = consume(TokenType.QUOTE).getLexeme().substring(1);
                 String alias = consume(TokenType.QUOTE).getLexeme().substring(1);
 
-                it.env().alias(original, alias);
+                context.interpreter().env().alias(original, alias);
 
                 advance();
             }
             advance();
         }
-        current = 0;
+        context.current(0);
     }
 
     private Node expression() {
@@ -130,7 +116,7 @@ public class Parser {
 
         if (match(TokenType.TO)) {
 
-            Procedure fun = (Procedure) it.env().procedure(consume(TokenType.SYMBOL).getLexeme());
+            Procedure fun = (Procedure) context.interpreter().env().procedure(consume(TokenType.SYMBOL).getLexeme());
 
             while (!check(TokenType.NEWLINE)) {
                 advance();
@@ -153,7 +139,7 @@ public class Parser {
 
             match(TokenType.NEWLINE);
 
-            it.env().define(fun);
+            context.interpreter().env().define(fun);
 
             return fun;
         } else {
@@ -164,16 +150,16 @@ public class Parser {
     private Node funCall() {
         Node node;
 
-        if (peek().type().equals(TokenType.SYMBOL) && it.env().defined(peek().getLexeme().toLowerCase())) {
+        if (peek().type().equals(TokenType.SYMBOL) && context.interpreter().env().defined(peek().getLexeme().toLowerCase())) {
 
             String name = peek().getLexeme();
-            int arity = it.env().procedure(name).getArity();
+            int arity = context.interpreter().env().procedure(name).getArity();
             advance();
 
             node = new Call(name);
             node.setPosInSource(peek().getLine(), peek().getPos());
 
-            if (inParens) {
+            if (context.inParens()) {
                 while (!check(TokenType.RIGHT_PAREN)) {
                     node.addChild(expression());
                 }
@@ -335,11 +321,11 @@ public class Parser {
         } else if (match(TokenType.LEFT_BRACKET)) {
             node = parseList();
         } else if (match(TokenType.LEFT_PAREN)) {
-            inParens = true;
+            context.inParens(true);
             node = expression();
             node.setPosInSource(previous().getLine(), previous().getPos());
             consume(TokenType.RIGHT_PAREN);
-            inParens = false;
+            context.inParens(false);
         }
         return node;
     }
@@ -364,7 +350,7 @@ public class Parser {
         }
         
         int end = peek().getAbsolute()+1;
-        list.source(source.substring(start, end));
+        list.source(context.source().substring(start, end));
         list.token(peek());
         consume(TokenType.RIGHT_BRACKET);
         
@@ -390,7 +376,7 @@ public class Parser {
 
     private Token advance() {
         if (!isAtEnd()) {
-            current++;
+            context.current(context.current() + 1);
         }
         return previous();
     }
@@ -400,11 +386,11 @@ public class Parser {
     }
 
     private Token peek() {
-        return tokens.get(current);
+        return context.tokens().get(context.current());
     }
 
     private Token previous() {
-        return tokens.get(current - 1);
+        return context.tokens().get(context.current() - 1);
     }
 
     private Token consume(TokenType type) throws TokenTypeException {
